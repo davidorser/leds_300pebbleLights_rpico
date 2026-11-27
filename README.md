@@ -81,7 +81,10 @@ Install steps for both are under [Getting started](#getting-started).
 5. **Create your credentials file**: copy `secrets.h.example` to `secrets.h` in the same folder and fill
    in your Wi‑Fi SSID/password and an OTA password. `secrets.h` is git-ignored.
 6. **Open** `leds_300pebbleLights_rpico.ino` in the Arduino IDE.
-7. Select **Tools → Board → Raspberry Pi Pico/RP2040/RP2350 → Raspberry Pi Pico W**.
+7. Select **Tools → Board → Raspberry Pi Pico/RP2040/RP2350 → Raspberry Pi Pico W**, then
+   **Tools → Flash Size → 2MB (Sketch: 1MB, FS: 1MB)**.
+   > The Flash Size setting is stored in the IDE, not in the sketch, so check it on every new PC. OTA
+   > uploads stage the new firmware in the 1 MB file-system area; with "no FS" or a smaller FS they fail.
 8. **First upload over USB**: hold BOOTSEL while plugging in the Pico W (or select its COM port) and
    click *Upload*.
 9. Open the Serial Monitor to see the assigned IP address and `UDP listening on port 5005`.
